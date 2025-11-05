@@ -1,178 +1,106 @@
-# Vue Admin Template - Vue 3 + DaisyUI 5 + Vue Router
+# Vue Admin Template - Versión Mínima
 
-Una plantilla de administración Vue 3 moderna con DaisyUI 5, Vue Router y sistema de autenticación, organizada en componentes modulares con un layout responsivo completo.
+Una plantilla de administración Vue 3 **minimalista** con DaisyUI 5. Versión simplificada ideal como base para proyectos pequeños o como alternativa ligera.
 
 ## 🚀 Características
 
 - **Vue 3** con Composition API
-- **DaisyUI 5** para componentes UI  
-- **Vue Router 4** para navegación SPA
+- **DaisyUI 5** para componentes UI básicos
+- **Vue Router 4** con rutas esenciales
 - **Tailwind CSS 4** para estilos
 - **Vite** como build tool
-- **Sistema de autenticación** con roles
-- **Layout responsivo** con drawer sidebar
-- **Componentes modulares** bien organizados
-- **32+ temas** incluidos de DaisyUI
+- **Layout simple** sin complejidad
+- **Solo 2 vistas**: Dashboard y Login
+- **Mínimas dependencias**
 
-## 📁 Estructura del Proyecto
+## 📁 Estructura Minimalista
 
 ```
 src/
-├── components/
-│   └── layout/
-│       ├── MainLayout.vue      # Layout principal
-│       ├── NavBar.vue          # Barra de navegación
-│       ├── SideBar.vue         # Menú lateral
-│       └── AppFooter.vue       # Pie de página
 ├── views/
-│   ├── Dashboard.vue           # Página principal
-│   ├── Productos.vue           # Gestión de productos
-│   ├── Usuarios.vue            # Gestión de usuarios
-│   ├── Reportes.vue            # Reportes y análisis
-│   ├── Configuracion.vue       # Configuración del sistema
-│   ├── Profile.vue             # Perfil de usuario
-│   ├── Settings.vue            # Configuraciones
-│   ├── Themes.vue              # Gestión de temas
-│   ├── Help.vue                # Ayuda
-│   ├── About.vue               # Acerca de
-│   ├── Contact.vue             # Contacto
-│   ├── Privacy.vue             # Privacidad
-│   ├── Terms.vue               # Términos
-│   └── NotFound.vue            # Página 404
+│   ├── Dashboard.vue           # Dashboard simple con stats básicas
+│   └── Login.vue               # Login minimalista
 ├── router/
-│   └── index.js                # Configuración de rutas
-├── App.vue                     # Componente raíz
+│   └── index.js                # Router básico (solo 2 rutas)
+├── App.vue                     # Layout simple integrado
 ├── main.js                     # Punto de entrada
-└── style.css                  # Estilos globales
+└── style.css                  # Estilos globales de Tailwind
 ```
 
-## 🎨 Componentes del Layout
+## 🎯 ¿Por qué esta versión?
 
-### MainLayout.vue
-- **Contenedor principal** con drawer responsivo
-- **Manejo de estado** del menú lateral
-- **Router-view** para el contenido dinámico
+- **Simplicidad máxima**: Solo lo esencial
+- **Fácil de entender**: Código mínimo y claro
+- **Base perfecta**: Para proyectos pequeños o prototipos
+- **Sin complejidad**: No hay sistema de auth complejo ni componentes anidados
+- **Rápido setup**: Instalar y usar en minutos
 
-### NavBar.vue
-- **Barra de navegación superior**
-- **Dropdown de notificaciones**
-- **Menú de usuario** con avatar
-- **Botón hamburguesa** para móviles
+## 📦 Instalación
 
-### SideBar.vue
-- **Menú lateral** con navegación
-- **Indicadores de ruta activa**
-- **Card de perfil** de usuario
-- **Secciones organizadas** con dividers
-
-### AppFooter.vue
-- **Pie de página** con enlaces
-- **Información de copyright**
-- **Links a páginas legales**
-
-## 🛣️ Sistema de Rutas
-
-### Rutas Principales
-- `/` - Dashboard (página principal)
-- `/productos` - Gestión de productos con filtros
-- `/usuarios` - Administración de usuarios
-- `/reportes` - Reportes y estadísticas
-- `/configuracion` - Configuración del sistema
-
-### Rutas de Usuario
-- `/profile` - Perfil personal
-- `/settings` - Configuraciones avanzadas
-
-### Rutas Auxiliares
-- `/themes` - Gestión de temas
-- `/help` - Página de ayuda
-- `/about` - Acerca de la aplicación
-- `/contact` - Información de contacto
-- `/privacy` - Política de privacidad
-- `/terms` - Términos y condiciones
-
-### Características del Router
-- **Títulos dinámicos** de página
-- **Scroll behavior** automático
-- **Lazy loading** para rutas pesadas
-- **Página 404** personalizada
-- **Guards de navegación** para títulos
-
-## 🎯 Funcionalidades Implementadas
-
-### Dashboard
-- **Hero section** con gradiente
-- **Cards de estadísticas** responsivas
-- **Acciones rápidas** con navegación
-- **Actividad reciente** mockup
-
-### Productos
-- **Tabla responsiva** con datos
-- **Filtros por categoría** y búsqueda
-- **Badges de estado** para stock
-- **Acciones de CRUD** (mockup)
-
-### Usuarios
-- **Lista de usuarios** con roles
-- **Estados activo/inactivo**
-- **Tabla con acciones** de gestión
-
-### Navegación
-- **Rutas activas** resaltadas
-- **Breadcrumbs** en cada vista
-- **Navegación fluida** sin recarga
-- **Menú responsivo** en móviles
-
-## 🔧 Instalación y Uso
-
-### Prerrequisitos
-- Node.js 18+
-- npm o yarn
-
-### Instalación
 ```bash
+# Clonar el repositorio
+git clone https://github.com/jferreyradev/vue-admin-template.git
+cd vue-admin-template
+
 # Instalar dependencias
 npm install
 
-# Ejecutar en desarrollo
+# Ejecutar en modo desarrollo
 npm run dev
-
-# Build para producción
-npm run build
-
-# Preview del build
-npm run preview
 ```
 
-### Dependencias
-```json
-{
-  "dependencies": {
-    "@tailwindcss/vite": "^4.1.16",
-    "daisyui": "^5.4.3",
-    "tailwindcss": "^4.1.16",
-    "vue": "^3.5.22",
-    "vue-router": "^4.0.0"
-  }
-}
+## 🏗️ Uso
+
+1. **Dashboard** (`/`): Vista principal con stats básicas y botones de acción
+2. **Login** (`/login`): Formulario simple que redirige al dashboard
+
+El login es puramente demostrativo - acepta cualquier email/contraseña.
+
+## 🎨 Personalización
+
+### Cambiar Tema
+Edita el `data-theme` en `index.html`:
+```html
+<html lang="es" data-theme="light">
 ```
 
-## 📱 Responsive Design
+Temas disponibles: `light`, `dark`, `cupcake`, `business`, etc.
 
-### Breakpoints
-- **Mobile**: < 768px (menú hamburguesa)
-- **Tablet**: 768px - 1024px (layout adaptativo)
-- **Desktop**: > 1024px (sidebar siempre visible)
+### Agregar Nueva Vista
+1. Crear archivo en `src/views/`
+2. Agregar ruta en `src/router/index.js`
+3. Agregar navegación en `src/App.vue` o `src/views/Dashboard.vue`
 
-### Características Responsivas
-- **Drawer automático** en desktop
-- **Menú overlay** en móviles
-- **Stats cards** que se apilan verticalmente
-- **Grid responsivo** en todas las vistas
-- **Tables con scroll** horizontal en móviles
+## 📖 Scripts Disponibles
+
+```bash
+npm run dev      # Desarrollo
+npm run build    # Construir para producción
+npm run preview  # Vista previa de build
+```
+
+## 🔧 Stack Tecnológico
+
+- **Vue 3** - Framework progresivo
+- **Vue Router 4** - Enrutador oficial
+- **DaisyUI 5** - Componentes Tailwind
+- **Tailwind CSS 4** - Framework CSS utility
+- **Vite** - Build tool rápido
+
+## 📝 Licencia
+
+MIT License - puedes usar este template libremente en tus proyectos.
+
+## 🤝 Contribuir
+
+Las contribuciones son bienvenidas. Por favor:
+
+1. Fork el proyecto
+2. Crea tu rama de feature
+3. Commit tus cambios
+4. Push a la rama
+5. Abre un Pull Request
 
 ---
 
-**Desarrollado con ❤️ usando Vue 3 + DaisyUI 5**
-
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+**Versión Mínima** - Ideal para proyectos simples que necesitan un admin básico sin complejidad adicional.

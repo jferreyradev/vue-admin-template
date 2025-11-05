@@ -1,11 +1,16 @@
 {
-  "name": "vue-admin-template",
+  "name": "vue-admin-template-minimal",
   "version": "1.0.0",
-  "description": "A modern Vue.js admin template with Tailwind CSS and DaisyUI",
+  "description": "A minimal Vue.js admin template - simple and lightweight",
   "type": "module",
   "author": "",
   "license": "MIT",
-  "keywords": ["vue", "admin", "template", "tailwind", "daisyui"],
+  "keywords": ["vue", "admin", "template", "minimal", "simple", "tailwind", "daisyui"],
+  "main": "src/main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jferreyradev/vue-admin-template.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

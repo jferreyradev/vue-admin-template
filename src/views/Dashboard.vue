@@ -1,165 +1,78 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
-const stats = ref([
-  {
-    title: 'Usuarios Totales',
-    value: '31K',
-    description: '21% más que el mes pasado',
-    icon: '👥',
-    color: 'text-info'
-  },
-  {
-    title: 'Nuevos Registros',
-    value: '4,200',
-    description: '↗︎ 400 (22%)',
-    icon: '📈',
-    color: 'text-success'
-  },
-  {
-    title: 'Nuevas Compras',
-    value: '1,200',
-    description: '↘︎ 90 (14%)',
-    icon: '🛒',
-    color: 'text-warning'
-  }
-])
+const router = useRouter()
 
-const quickActions = ref([
-  {
-    title: 'Análisis de Datos',
-    description: 'Visualiza y analiza tus datos en tiempo real con gráficos interactivos.',
-    icon: '📊',
-    route: '/reportes',
-    color: 'btn-primary'
-  },
-  {
-    title: 'Gestión de Usuarios',
-    description: 'Administra usuarios, permisos y roles del sistema.',
-    icon: '👥',
-    route: '/usuarios',
-    color: 'btn-secondary'
-  },
-  {
-    title: 'Inventario',
-    description: 'Controla y gestiona el inventario de productos.',
-    icon: '📦',
-    route: '/productos',
-    color: 'btn-accent'
-  },
-  {
-    title: 'Configuración',
-    description: 'Ajusta las configuraciones del sistema según tus necesidades.',
-    icon: '⚙️',
-    route: '/configuracion',
-    color: 'btn-info'
-  }
-])
+// Datos mínimos para el dashboard
+const welcomeMessage = ref('¡Bienvenido al Admin Simple!')
+const currentTime = ref(new Date().toLocaleDateString())
+
+// Funciones para los botones de acción
+const goToLogin = () => router.push('/login')
+const showAlert = (action) => {
+  alert(`Función "${action}" - En una versión completa aquí iría la funcionalidad real.`)
+}
 </script>
 
 <template>
-  <div>
-    <!-- Breadcrumbs -->
-    <div class="breadcrumbs mb-6">
-      <ul>
-        <li><router-link to="/" class="link link-primary">Inicio</router-link></li>
-        <li>Dashboard</li>
-      </ul>
-    </div>
-    
-    <!-- Hero Section -->
-    <div class="hero bg-gradient-to-r from-primary to-secondary text-primary-content rounded-lg mb-8">
-      <div class="hero-content text-center py-12">
-        <div class="max-w-md">
-          <h1 class="text-5xl font-bold mb-4">¡Bienvenido!</h1>
-          <p class="text-lg mb-6">
-            Panel de control principal de tu aplicación Vue con DaisyUI 5. 
-            Navega por las diferentes secciones usando el menú lateral.
-          </p>
-          <router-link to="/productos" class="btn btn-accent btn-lg">
-            Ver Productos
-          </router-link>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Cards de estadísticas -->
-    <div class="stats stats-vertical lg:stats-horizontal shadow w-full mb-8">
-      <div v-for="stat in stats" :key="stat.title" class="stat">
-        <div class="stat-figure" :class="stat.color">
-          <span class="text-3xl">{{ stat.icon }}</span>
-        </div>
-        <div class="stat-title">{{ stat.title }}</div>
-        <div class="stat-value">{{ stat.value }}</div>
-        <div class="stat-desc">{{ stat.description }}</div>
-      </div>
-    </div>
-    
-    <!-- Acciones rápidas -->
-    <div class="mb-6">
-      <h2 class="text-2xl font-bold mb-4">Acciones Rápidas</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div 
-          v-for="action in quickActions" 
-          :key="action.title"
-          class="card bg-base-200 shadow-xl hover:shadow-2xl transition-shadow"
-        >
-          <div class="card-body">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="text-3xl">{{ action.icon }}</span>
-              <h3 class="card-title text-lg">{{ action.title }}</h3>
-            </div>
-            <p class="text-sm mb-4">{{ action.description }}</p>
-            <div class="card-actions justify-end">
-              <router-link :to="action.route" :class="action.color" class="btn btn-sm">
-                Ir →
-              </router-link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Actividad reciente -->
-    <div class="card bg-base-200 shadow-xl">
+  <div class="space-y-6">
+    <!-- Header -->
+    <div class="card bg-base-200 shadow-sm">
       <div class="card-body">
-        <h3 class="card-title mb-4">
-          <span class="text-2xl">📝</span>
-          Actividad Reciente
-        </h3>
-        <div class="space-y-3">
-          <div class="flex items-center gap-3 p-3 bg-base-100 rounded-lg">
-            <span class="text-xl">👤</span>
-            <div>
-              <p class="font-medium">Nuevo usuario registrado</p>
-              <p class="text-sm opacity-70">Hace 5 minutos</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 p-3 bg-base-100 rounded-lg">
-            <span class="text-xl">🛒</span>
-            <div>
-              <p class="font-medium">Nueva compra realizada</p>
-              <p class="text-sm opacity-70">Hace 15 minutos</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 p-3 bg-base-100 rounded-lg">
-            <span class="text-xl">📦</span>
-            <div>
-              <p class="font-medium">Producto actualizado en inventario</p>
-              <p class="text-sm opacity-70">Hace 1 hora</p>
-            </div>
-          </div>
+        <h1 class="card-title text-2xl">{{ welcomeMessage }}</h1>
+        <p class="text-base-content/60">Fecha: {{ currentTime }}</p>
+        <div class="card-actions justify-end">
+          <button @click="goToLogin" class="btn btn-sm btn-outline">
+            🔄 Ir al Login
+          </button>
         </div>
-        <div class="card-actions justify-end mt-4">
-          <button class="btn btn-outline btn-sm">Ver todas</button>
+      </div>
+    </div>
+
+    <!-- Stats simples -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="stat bg-base-200 rounded-lg">
+        <div class="stat-title">Usuarios</div>
+        <div class="stat-value text-primary">150</div>
+        <div class="stat-desc">Total registrados</div>
+      </div>
+      
+      <div class="stat bg-base-200 rounded-lg">
+        <div class="stat-title">Productos</div>
+        <div class="stat-value text-secondary">89</div>
+        <div class="stat-desc">En inventario</div>
+      </div>
+      
+      <div class="stat bg-base-200 rounded-lg">
+        <div class="stat-title">Ventas</div>
+        <div class="stat-value text-accent">24</div>
+        <div class="stat-desc">Esta semana</div>
+      </div>
+    </div>
+
+    <!-- Acciones rápidas -->
+    <div class="card bg-base-200 shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title">Acciones Rápidas</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <button @click="showAlert('Ver Reportes')" class="btn btn-primary">
+            📊 Ver Reportes
+          </button>
+          <button @click="showAlert('Gestionar Usuarios')" class="btn btn-secondary">
+            👥 Gestionar Usuarios
+          </button>
+          <button @click="showAlert('Inventario')" class="btn btn-accent">
+            📦 Inventario
+          </button>
+          <button @click="showAlert('Configuración')" class="btn btn-info">
+            ⚙️ Configuración
+          </button>
+        </div>
+        <div class="mt-4 text-sm text-base-content/60">
+          💡 <strong>Tip:</strong> En una versión completa, estos botones llevarían a vistas específicas.
         </div>
       </div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.hero {
-  background: linear-gradient(135deg, hsl(var(--p)) 0%, hsl(var(--s)) 100%);
-}
-</style>
