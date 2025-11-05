@@ -1,8 +1,11 @@
 {
   "name": "vue-admin-template",
-  "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "A modern Vue.js admin template with Tailwind CSS and DaisyUI",
   "type": "module",
+  "author": "",
+  "license": "MIT",
+  "keywords": ["vue", "admin", "template", "tailwind", "daisyui"],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
